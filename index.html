@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejas Nagpure | Portfolio</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#312e81,#0f766e);color:#fff;overflow-x:hidden}
+    nav{position:fixed;top:0;width:100%;padding:18px 40px;display:flex;justify-content:space-between;background:rgba(0,0,0,.25);backdrop-filter:blur(12px);z-index:1000}
+    nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:700}
+    nav a:hover{opacity:.8}
+    header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px;background:radial-gradient(circle at top right,rgba(255,255,255,.12),transparent 40%)}
+    #typing{font-size:4rem;font-weight:800}
+    .subtitle{margin-top:12px;font-size:1.2rem}
+    .tabs{display:flex;justify-content:center;gap:18px;margin:30px 0;flex-wrap:wrap}
+    .tab-btn{padding:12px 20px;border:none;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+    .section-layer{display:none;padding:90px 10%;min-height:100vh}
+    .section-layer.active{display:block}
+    .glass{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:24px}
+    .card{padding:24px;border-radius:18px;background:rgba(255,255,255,.07)}
+    .card a{color:#93c5fd;word-break:break-all}
+    .skill{margin:14px 0}.bar{height:10px;background:rgba(255,255,255,.15);border-radius:20px}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#38bdf8,#22c55e)}
+    footer{text-align:center;padding:30px;background:rgba(0,0,0,.2)}
+
+    /* --- CIRCULAR ZOOM OVERLAY --- */
+    #photoOverlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      z-index: 2000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+    .modal-content { text-align: center; transform: scale(0.8); transition: 0.3s ease; }
+    #photoOverlay.show .modal-content { transform: scale(1); }
+    .zoomed-pic {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      object-fit: cover;
+      box-shadow: 0 0 50px rgba(0,0,0,0.6);
+      margin-bottom: 25px;
+    }
+    .quick-actions { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+    .action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+    .action-btn:hover { background: #fff; color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <div id="photoOverlay" onclick="closePhoto(event)">
+    <div class="modal-content">
+      <img src="profile.jpg" class="zoomed-pic" alt="Tejas Nagpure">
+      <h2 style="margin-bottom: 8px;">Tejas Nagpure</h2>
+      <p style="color: #94a3b8; font-size: 1.1rem;">Software Engineering @ MITAOE</p>
+      <div class="quick-actions">
+        <a href="https://www.linkedin.com/in/tejas-nagpure245/" target="_blank" class="action-btn">LinkedIn</a>
+        <a href="mailto:202501100226@mitaoe.ac.in" class="action-btn">Email</a>
+        <a href="https://github.com/tejas7632" target="_blank" class="action-btn">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <h2>Tejas.</h2>
+    <div>
+      <a href="#" onclick="showTab('home')">Home</a>
+      <a href="#" onclick="showTab('about')">About</a>
+      <a href="#" onclick="showTab('projects')">Projects</a>
+      <a href="#" onclick="showTab('experience')">Experience</a>
+      <a href="#" onclick="showTab('contact')">Contact</a>
+    </div>
+  </nav>
+
+  <header id="homeSection" style="background:linear-gradient(rgba(15,23,42,0.72), rgba(49,46,129,0.78)), url('https://mitaoe.ac.in/assets/images/about-mitaoe.jpg') center/cover no-repeat; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:120px 20px;">
+    <img src="profile.jpg" alt="Tejas Profile Photo" onclick="openPhoto()" style="position:absolute; top:70px; right:40px; width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.9); box-shadow:0 8px 20px rgba(0,0,0,0.3); cursor:pointer;">
+    <h1 id="typing"></h1>
+    <p class="subtitle">Software Engineering Student • MITAOE • Web Developer • UI/UX Enthusiast</p>
+    <div class="tabs">
+      <button class="tab-btn" onclick="showTab('about')">About Me</button>
+      <button class="tab-btn" onclick="showTab('projects')">Featured Work</button>
+      <button class="tab-btn" onclick="showTab('experience')">Experience</button>
+      <button class="tab-btn" onclick="showTab('education')">Education</button>
+      <button class="tab-btn" onclick="showTab('contact')">Contact</button>
+    </div>
+    <div class="glass" style="margin-top:30px; max-width:1100px; width:100%;">
+      <h2>About My Work</h2>
+      <p>I am <strong>Tejas Nagpure</strong>, a first-year Software Engineering student at MITAOE with strong interest in full-stack development, Python programming, data visualization, and user experience design.</p>
+      <div class="grid">
+        <div class="card" onclick="showTab('projects')" style="cursor:pointer;"><h3>3+</h3><p>Major Projects</p></div>
+        <div class="card" onclick="showTab('skillsplus')" style="cursor:pointer;"><h3>4+</h3><p>Technical Domains</p></div>
+        <div class="card" onclick="showTab('experience')" style="cursor:pointer;"><h3>2026</h3><p>Active Portfolio</p></div>
+        <div class="card" onclick="showTab('education')" style="cursor:pointer;"><h3>MITAOE</h3><p>Academic Institution</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="section-layer active">
+    <div class="glass">
+      <h2>Welcome to My Portfolio</h2>
+      <p>This portfolio presents my journey as a growing software engineer, highlighting my technical expertise, academic work, innovation mindset, and professional aspirations.</p>
+      <p>I focus on clean development practices, user-centered design, and data-driven problem solving.</p>
+    </div>
+  </section>
+
+  <section id="about" class="section-layer">
+    <div class="glass">
+      <h2>About Me</h2>
+      <p>Hello, I’m Tejas Nagpure from Pune, Maharashtra. Currently pursuing Software Engineering at MITAOE, I am deeply passionate about web technologies, backend logic, Python integration, and interactive interfaces.</p>
+      <p>Beyond academics, I also work on discipline-building activities like guitar practice and calisthenics.</p>
+    </div>
+  </section>
+
+  <section id="projects" class="section-layer">
+    <div class="glass">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Peer-to-Peer Skill Exchange</h3>
+          <p>Datathon-based collaborative learning platform.</p>
+          <a href="https://tejas7632.github.io/p2p-skill-exchang/" target="_blank">https://tejas7632.github.io/p2p-skill-exchang/</a>
+        </div>
+        <div class="card">
+          <h3>PathFinder Prototype</h3>
+          <p>Disaster prevention and safety design prototype.</p>
+          <a href="https://pathfinderdesignthinking.netlify.app" target="_blank">https://pathfinderdesignthinking.netlify.app</a>
+        </div>
+        <div class="card">
+          <h3>SIP Data Visualization</h3>
+          <p>Analytical dashboard to study SIP trends and investment patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section-layer">
+    <div class="glass">
+      <h2>Experience & Achievements</h2>
+      <p><strong>Datathon Projects:</strong> Developed solution-oriented digital prototypes focused on collaboration and disaster prevention.</p>
+      <p><strong>UI/UX Design Thinking:</strong> Built wireframes and interactive prototypes with user-centered principles.</p>
+      <p><strong>Technical Exposure:</strong> Worked with HTML, CSS, JavaScript, Python, and data visualization concepts.</p>
+      <p><strong>Leadership & Discipline:</strong> Consistent involvement in academic growth, guitar practice, and calisthenics.</p>
+    </div>
+  </section>
+
+  <section id="education" class="section-layer">
+    <div class="glass">
+      <h2>Education</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>B.Tech / Software Engineering</h3>
+          <p>MIT Academy of Engineering (MITAOE)</p>
+          <p>First Year • 2025–Present</p>
+        </div>
+        <div class="card">
+          <h3>Core Academic Interests</h3>
+          <p>Programming, UI/UX, Data Visualization, Problem Solving</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skillsplus" class="section-layer">
+    <div class="glass">
+      <h2>Core Competencies</h2>
+      <div class="grid">
+        <div class="card"><h3>Frontend</h3><p>HTML5, CSS3, JavaScript, Responsive UI</p></div>
+        <div class="card"><h3>Backend Logic</h3><p>Python, Flask Concepts, Structured Programming</p></div>
+        <div class="card"><h3>Design</h3><p>UI/UX, Design Thinking, Prototyping</p></div>
+        <div class="card"><h3>Analytics</h3><p>Data Visualization and Dashboard Thinking</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-layer">
+    <div class="glass">
+      <h2>Contact Information</h2>
+      <p>Email: <a href="mailto:202501100226@mitaoe.ac.in" style="color:#93c5fd;">202501100226@mitaoe.ac.in</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/tejas-nagpure245/" target="_blank" style="color:#93c5fd;">LinkedIn Profile</a></p>
+      <p>Location: Pune, Maharashtra</p>
+    </div>
+  </section>
+
+  <footer>© 2026 Tejas Nagpure • Professional Portfolio</footer>
+
+  <script>
+    const text = "Hi, I'm Tejas Nagpure";
+    let i = 0;
+    function typeWriter(){
+      if(i < text.length){
+        document.getElementById('typing').innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,80);
+      }
+    }
+    typeWriter();
+
+    function showTab(id){
+      document.querySelectorAll('.section-layer').forEach(sec=>sec.classList.remove('active'));
+      const target = document.getElementById(id);
+      if(target) {
+        target.classList.add('active');
+        target.scrollIntoView({behavior:'smooth'});
+      }
+    }
+
+    function openPhoto() {
+      const overlay = document.getElementById('photoOverlay');
+      overlay.style.display = 'flex';
+      setTimeout(() => overlay.classList.add('show'), 10);
+    }
+
+    function closePhoto(e) {
+      if (e.target.id === 'photoOverlay') {
+        const overlay = document.getElementById('photoOverlay');
+        overlay.classList.remove('show');
+        setTimeout(() => overlay.style.display = 'none', 300);
+      }
+    }
+  </script>
+</body>
+</html>
